@@ -67,9 +67,9 @@ class ReviewResource extends Resource
             Select::make('rating')->options([5 => '5 stars', 4 => '4 stars', 3 => '3 stars', 2 => '2 stars', 1 => '1 star'])->required()->default(5),
             DatePicker::make('travelled_on')->native(false)->maxDate(now()),
             Select::make('trip_id')->label('Trip')->relationship('trip', 'slug')
-                ->getOptionLabelFromRecordUsing(fn ($r) => $r->getTranslation('title', 'en'))->searchable()->preload(),
+                ->getOptionLabelFromRecordUsing(fn ($record) => $record->getTranslation('title', 'en'))->searchable()->preload(),
             Select::make('activity_id')->label('Activity')->relationship('activity', 'slug')
-                ->getOptionLabelFromRecordUsing(fn ($r) => $r->getTranslation('title', 'en'))->searchable()->preload(),
+                ->getOptionLabelFromRecordUsing(fn ($record) => $record->getTranslation('title', 'en'))->searchable()->preload(),
             TextInput::make('title')->maxLength(120)->columnSpanFull(),
             Textarea::make('body')->label('Review')->required()->rows(5)->maxLength(3000)->columnSpanFull(),
             Select::make('locale')->label('Written in')->options(['en' => 'English', 'ar' => 'Arabic'])->default('en')->required(),
@@ -83,7 +83,7 @@ class ReviewResource extends Resource
     {
         return $table
             ->defaultSort('created_at', 'desc')
-            ->modifyQueryUsing(fn (Builder $q) => $q->with(['trip', 'activity']))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with(['trip', 'activity']))
             ->columns([
                 TextColumn::make('customer_name')->label('Reviewer')->searchable()->description(fn (Review $r) => $r->country),
                 TextColumn::make('rating')->formatStateUsing(fn (int $state) => str_repeat('★', $state).str_repeat('☆', 5 - $state))->color('warning')->sortable(),

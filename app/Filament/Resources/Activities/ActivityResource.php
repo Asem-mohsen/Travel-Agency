@@ -91,7 +91,7 @@ class ActivityResource extends Resource
                 Section::make('Where and what')->schema([
                     Select::make('destination_id')->relationship('destination', 'slug')
                         ->getOptionLabelFromRecordUsing(fn ($record) => $record->getTranslation('name', 'en'))->preload()->required(),
-                    Select::make('category_id')->relationship('category', 'slug', fn (Builder $q) => $q->forActivities())
+                    Select::make('category_id')->relationship('category', 'slug', fn (Builder $query) => $query->forActivities())
                         ->getOptionLabelFromRecordUsing(fn ($record) => $record->getTranslation('name', 'en'))->preload()->required(),
                 ]),
             ]),
@@ -116,7 +116,7 @@ class ActivityResource extends Resource
             ->filters([
                 SelectFilter::make('status')->options(PublishStatus::class),
                 SelectFilter::make('destination')->relationship('destination', 'slug')->preload(),
-                SelectFilter::make('category')->relationship('category', 'slug', fn (Builder $q) => $q->forActivities())->preload(),
+                SelectFilter::make('category')->relationship('category', 'slug', fn (Builder $query) => $query->forActivities())->preload(),
                 TrashedFilter::make(),
             ])
             ->recordActions([

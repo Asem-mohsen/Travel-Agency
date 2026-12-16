@@ -1,58 +1,92 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Pharos Agency
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website and admin panel for an Egyptian travel agency. Visitors browse trips, activities and destinations in English or Arabic and send booking requests; staff follow them up from the admin panel. No online payment is taken: every booking is a request that the sales team confirms by email, phone or WhatsApp.
 
-## About Laravel
+"Pharos" is a working name. The brand name, logo, favicon and colours are set in **Admin → Settings → Brand**, so the site can be renamed without code changes.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Stack
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Laravel 13 · PHP 8.4 · Filament 4 · Blade, Tailwind 4 and Alpine · MySQL 8 · Spatie Media Library, Permission, Settings, Translatable, Activity Log, Sitemap, Honeypot · Pest
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Getting started
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+# set DB_* and MAIL_* in .env, and ADMIN_EMAIL for the first super admin
+php artisan migrate --seed
+php artisan storage:link
+npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+`migrate --seed` loads roles, the catalog (12 trips, activities, 8 destinations), homepage content and pages, and some demo bookings and reviews. Leave out the demo data in production:
 
-## Contributing
+```bash
+php artisan db:seed --class=RolesAndPermissionsSeeder
+php artisan db:seed --class=AdminUserSeeder
+php artisan db:seed --class=CatalogSeeder
+php artisan db:seed --class=ContentSeeder
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+If `ADMIN_PASSWORD` is empty, the seeder generates a strong password and prints it once.
 
-## Code of Conduct
+- Site: `/` in English, `/ar` in Arabic (right to left)
+- Admin: `/admin`
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Run a queue worker (`php artisan queue:work`) so that confirmation emails and staff alerts are sent.
 
-## Security Vulnerabilities
+## Staff roles
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Role | Can do |
+|---|---|
+| Super admin | Everything, including staff accounts and site settings |
+| Manager | All sales, catalog, reviews and content; can view settings but not change them |
+| Sales agent | Bookings, trip requests and inquiries that are unassigned or assigned to them; can view the catalog |
+| Content editor | Trips, activities, destinations, categories, reviews, homepage, pages, gallery, team |
 
-## License
+Every change to a booking, request or inquiry is recorded in its history with the staff member who made it.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Protection on public forms
+
+- CSRF tokens on every form.
+- A honeypot field and a minimum time to fill in the form.
+- Rate limits: 5 submissions a minute per IP address and 20 a day per email address.
+- Server-side validation, with messages in the visitor's language.
+- Rich text entered by staff is sanitised before display.
+- Uploads accept images only, with a size limit.
+
+## Search engines
+
+Pages are marked `noindex` and `robots.txt` blocks crawlers until both of these hold:
+- `APP_ENV=production`
+- **Settings → SEO → Allow search engines** is switched on
+
+`/sitemap.xml` lists every published page in both languages.
+
+## Tests
+
+```bash
+php artisan test
+```
+
+The tests use an in-memory SQLite database. They cover:
+- Public pages in both languages.
+- Catalog filters.
+- Every public form, including validation, honeypot and rate limits.
+- Notifications.
+- The sitemap and robots.txt.
+- Structured data.
+- Admin access for each role.
+- The sales workflow.
+
+## Content to confirm before launch
+
+The seeded content is realistic but not verified. The agency should replace or confirm:
+- The About page facts: years in business, number of guides, languages.
+- The privacy policy and terms.
+- The tourism licence number.
+- Contact details and the WhatsApp number.
+- Trip prices.

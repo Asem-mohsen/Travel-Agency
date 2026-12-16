@@ -69,9 +69,9 @@ class TripCatalogQuery
         if ($filters['price'] !== '') {
             [$min, $max] = self::PRICES[$filters['price']];
             $price = 'COALESCE(discount_price, price)';
-            $query->whereRaw("{$price} >= ?", [$min]);
+            $query->whereRaw("{$price} >= CAST(? AS DECIMAL(10,2))", [$min]);
             if ($max !== null) {
-                $query->whereRaw("{$price} <= ?", [$max]);
+                $query->whereRaw("{$price} <= CAST(? AS DECIMAL(10,2))", [$max]);
             }
         }
 

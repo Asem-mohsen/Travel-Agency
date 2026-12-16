@@ -33,9 +33,9 @@ class ManageGeneralSettings extends BaseSettingsPage
                 TextInput::make('licence_number')->label('Tourism licence number')->maxLength(40),
                 Bilingual::text('tagline', 'Tagline', max: 80)->columnSpanFull(),
                 FileUpload::make('logo_path')->label('Logo')->image()->disk('public')->directory('brand')->maxSize(2048)
-                    ->acceptedFileTypes(['image/png', 'image/webp', 'image/svg+xml'])->helperText('PNG, WebP or SVG on a transparent background. Without one, the brand name is shown as text.'),
+                    ->acceptedFileTypes(['image/png', 'image/webp'])->helperText('PNG or WebP on a transparent background. Without one, the brand name is shown as text.'),
                 FileUpload::make('favicon_path')->label('Favicon')->image()->disk('public')->directory('brand')->maxSize(512)
-                    ->acceptedFileTypes(['image/png', 'image/x-icon', 'image/svg+xml']),
+                    ->acceptedFileTypes(['image/png', 'image/x-icon', 'image/vnd.microsoft.icon']),
             ]),
             Section::make('Colours')->columns(3)->schema([
                 ColorPicker::make('primary_color')->label('Primary (dark)')->required()->regex('/^#[0-9A-Fa-f]{6}$/'),

@@ -89,7 +89,7 @@ class TripRequestResource extends Resource
     {
         return $table
             ->defaultSort('created_at', 'desc')
-            ->modifyQueryUsing(fn (Builder $q) => $q->with(['destinations', 'assignee']))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with(['destinations', 'assignee']))
             ->columns([
                 TextColumn::make('reference')->searchable()->weight('bold'),
                 TextColumn::make('name')->label('Customer')->searchable(['name', 'email', 'phone'])->description(fn (TripRequest $r) => $r->email),
@@ -106,7 +106,7 @@ class TripRequestResource extends Resource
                 SelectFilter::make('status')->options(TripRequestStatus::class)->multiple(),
                 SelectFilter::make('assigned_to')->label('Owner')->options(fn () => SalesActions::staffOptions()),
                 Filter::make('follow_up_due')->label('Follow-up due')->toggle()
-                    ->query(fn (Builder $q) => $q->where('next_follow_up_at', '<=', now())),
+                    ->query(fn (Builder $query) => $query->where('next_follow_up_at', '<=', now())),
                 TrashedFilter::make(),
             ])
             ->recordActions([ViewAction::make()])

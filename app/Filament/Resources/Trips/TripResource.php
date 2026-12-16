@@ -97,7 +97,7 @@ class TripResource extends Resource
                         ->orderColumn('sort_order')
                         ->columns(1)
                         ->addActionLabel('Add item')
-                        ->itemLabel(fn (array $state): string => (InclusionType::tryFrom($state['type'] ?? '')?->getLabel() ?? '').' · '.($state['text']['en'] ?? ''))
+                        ->itemLabel(fn (array $state): string => ((($state['type'] ?? null) instanceof InclusionType ? $state['type'] : InclusionType::tryFrom((string) ($state['type'] ?? '')))?->getLabel() ?? '').' · '.($state['text']['en'] ?? ''))
                         ->collapsible()
                         ->schema([
                             Select::make('type')->options(InclusionType::class)->required()->default(InclusionType::Included),
@@ -193,7 +193,7 @@ class TripResource extends Resource
             ->filters([
                 SelectFilter::make('status')->options(PublishStatus::class),
                 SelectFilter::make('destinations')->relationship('destinations', 'slug')->multiple()->preload(),
-                SelectFilter::make('categories')->relationship('categories', 'slug', fn (Builder $q) => $q->forTrips())->multiple()->preload(),
+                SelectFilter::make('categories')->relationship('categories', 'slug', fn (Builder $query) => $query->forTrips())->multiple()->preload(),
                 TernaryFilter::make('is_featured')->label('Featured'),
                 TrashedFilter::make(),
             ])

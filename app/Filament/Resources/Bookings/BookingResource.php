@@ -145,13 +145,13 @@ class BookingResource extends Resource
             ->filters([
                 SelectFilter::make('bookable_type')->label('Kind')->options(['trip' => 'Trips', 'activity' => 'Activities']),
                 SelectFilter::make('assigned_to')->label('Owner')->options(fn () => SalesActions::staffOptions()),
-                Filter::make('unassigned')->query(fn (Builder $q) => $q->whereNull('assigned_to'))->toggle(),
+                Filter::make('unassigned')->query(fn (Builder $query) => $query->whereNull('assigned_to'))->toggle(),
                 Filter::make('preferred_date')->schema([
                     DatePicker::make('from')->native(false),
                     DatePicker::make('until')->native(false),
-                ])->query(fn (Builder $q, array $data) => $q
-                    ->when($data['from'] ?? null, fn ($q, $d) => $q->whereDate('preferred_date', '>=', $d))
-                    ->when($data['until'] ?? null, fn ($q, $d) => $q->whereDate('preferred_date', '<=', $d))),
+                ])->query(fn (Builder $query, array $data) => $query
+                    ->when($data['from'] ?? null, fn (Builder $query, $date) => $query->whereDate('preferred_date', '>=', $date))
+                    ->when($data['until'] ?? null, fn (Builder $query, $date) => $query->whereDate('preferred_date', '<=', $date))),
                 TrashedFilter::make(),
             ])
             ->recordActions([ViewAction::make()])

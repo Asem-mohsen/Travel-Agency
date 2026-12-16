@@ -38,7 +38,7 @@ class GalleryItemResource extends Resource
             SpatieMediaLibraryFileUpload::make('image')->collection('image')->image()->imageEditor()->maxSize(8192)->required(),
             Bilingual::text('caption', 'Caption and alt text', max: 160),
             Select::make('destination_id')->relationship('destination', 'slug')
-                ->getOptionLabelFromRecordUsing(fn ($r) => $r->getTranslation('name', 'en'))->preload(),
+                ->getOptionLabelFromRecordUsing(fn ($record) => $record->getTranslation('name', 'en'))->preload(),
             Toggle::make('is_published')->default(true),
         ]);
     }

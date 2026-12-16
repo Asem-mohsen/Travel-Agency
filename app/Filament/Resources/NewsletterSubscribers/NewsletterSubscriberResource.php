@@ -45,8 +45,8 @@ class NewsletterSubscriberResource extends Resource
             ])
             ->filters([
                 TernaryFilter::make('active')->label('Subscribed')->queries(
-                    true: fn (Builder $q) => $q->whereNull('unsubscribed_at'),
-                    false: fn (Builder $q) => $q->whereNotNull('unsubscribed_at'),
+                    true: fn (Builder $query) => $query->whereNull('unsubscribed_at'),
+                    false: fn (Builder $query) => $query->whereNotNull('unsubscribed_at'),
                 ),
             ])
             ->recordActions([
