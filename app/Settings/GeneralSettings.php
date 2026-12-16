@@ -9,7 +9,7 @@ class GeneralSettings extends Settings
 {
     public string $brand_name;
 
-    /** @var array{en: string, ar: string} */
+    /** @var array<string, string> English and Arabic text keyed by locale */
     public array $tagline;
 
     public ?string $logo_path;

@@ -6,8 +6,10 @@ use App\Enums\BookingMode;
 use App\Enums\InclusionType;
 use App\Enums\PriceBasis;
 use App\Enums\PublishStatus;
-use App\Models\Concerns\HasPublishing;
 use App\Models\Concerns\HasImages;
+use App\Models\Concerns\HasPublishing;
+use App\Observers\ClearsSiteCache;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -17,9 +19,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\Translatable\HasTranslations;
 
+#[ObservedBy(ClearsSiteCache::class)]
 class Trip extends Model implements HasMedia
 {
-    use HasFactory, HasPublishing, HasTranslations, HasImages, SoftDeletes;
+    use HasFactory, HasImages, HasPublishing, HasTranslations, SoftDeletes;
 
     protected $fillable = [
         'title', 'slug', 'summary', 'overview', 'highlights', 'duration_days', 'duration_nights', 'price', 'discount_price',
@@ -57,7 +60,7 @@ class Trip extends Model implements HasMedia
 
     public function categories(): BelongsToMany
     {
-        return $this->belongsToMany(Category::class)->withPivot('is_primary');
+        return $this->belongsToMany(Category::class);
     }
 
     public function activities(): BelongsToMany
@@ -97,7 +100,7 @@ class Trip extends Model implements HasMedia
 
     public function primaryCategory(): ?Category
     {
-        return $this->categories->firstWhere('pivot.is_primary', true) ?? $this->categories->first();
+        return $this->categories->sortBy('sort_order')->first();
     }
 
     public function included()

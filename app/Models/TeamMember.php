@@ -9,7 +9,7 @@ use Spatie\Translatable\HasTranslations;
 
 class TeamMember extends Model implements HasMedia
 {
-    use HasTranslations, HasImages;
+    use HasImages, HasTranslations;
 
     protected $fillable = ['name', 'role', 'bio', 'sort_order', 'is_published'];
 

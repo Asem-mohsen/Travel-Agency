@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use App\Enums\PublishStatus;
-use App\Models\Concerns\HasPublishing;
 use App\Models\Concerns\HasImages;
+use App\Models\Concerns\HasPublishing;
+use App\Observers\ClearsSiteCache;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,9 +17,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\Translatable\HasTranslations;
 
+#[ObservedBy(ClearsSiteCache::class)]
 class Activity extends Model implements HasMedia
 {
-    use HasFactory, HasPublishing, HasTranslations, HasImages, SoftDeletes;
+    use HasFactory, HasImages, HasPublishing, HasTranslations, SoftDeletes;
 
     protected $fillable = [
         'destination_id', 'category_id', 'title', 'slug', 'summary', 'description', 'duration_label', 'duration_minutes',

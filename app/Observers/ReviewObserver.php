@@ -2,7 +2,9 @@
 
 namespace App\Observers;
 
+use App\Models\Activity;
 use App\Models\Review;
+use App\Models\Trip;
 use App\Services\ReviewService;
 
 /** Keeps each trip's and activity's cached rating in step with its approved reviews. */
@@ -34,7 +36,7 @@ class ReviewObserver
         $this->reviews->refreshRating($review->trip);
         $this->reviews->refreshRating($review->activity);
 
-        foreach (['trip_id' => \App\Models\Trip::class, 'activity_id' => \App\Models\Activity::class] as $column => $model) {
+        foreach (['trip_id' => Trip::class, 'activity_id' => Activity::class] as $column => $model) {
             $previous = $review->getOriginal($column);
             if ($review->wasChanged($column) && $previous) {
                 $this->reviews->refreshRating($model::find($previous));

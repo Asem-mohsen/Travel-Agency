@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\ReviewSource;
 use App\Enums\ReviewStatus;
+use App\Observers\ClearsSiteCache;
 use App\Observers\ReviewObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
@@ -15,7 +16,7 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
-#[ObservedBy(ReviewObserver::class)]
+#[ObservedBy([ReviewObserver::class, ClearsSiteCache::class])]
 class Review extends Model implements HasMedia
 {
     use HasFactory, InteractsWithMedia, SoftDeletes;

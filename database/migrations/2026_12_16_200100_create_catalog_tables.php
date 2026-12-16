@@ -143,7 +143,6 @@ return new class extends Migration
         Schema::create('category_trip', function (Blueprint $table) {
             $table->foreignId('category_id')->constrained()->cascadeOnDelete();
             $table->foreignId('trip_id')->constrained()->cascadeOnDelete();
-            $table->boolean('is_primary')->default(false);
             $table->primary(['category_id', 'trip_id']);
         });
 

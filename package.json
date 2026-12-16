@@ -15,5 +15,13 @@
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1"
+    },
+    "dependencies": {
+        "@alpinejs/collapse": "^3.17.6",
+        "@alpinejs/focus": "^3.17.6",
+        "@fontsource/alexandria": "^5.3.1",
+        "@fontsource/cormorant-garamond": "^5.3.1",
+        "@fontsource/reem-kufi": "^5.3.1",
+        "alpinejs": "^3.17.6"
     }
 }

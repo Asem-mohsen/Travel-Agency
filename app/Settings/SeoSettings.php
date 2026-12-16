@@ -7,10 +7,10 @@ use Spatie\LaravelSettings\Settings;
 
 class SeoSettings extends Settings
 {
-    /** @var array{en: string, ar: string} */
+    /** @var array<string, string> English and Arabic text keyed by locale */
     public array $meta_title;
 
-    /** @var array{en: string, ar: string} */
+    /** @var array<string, string> English and Arabic text keyed by locale */
     public array $meta_description;
 
     public ?string $og_image_path;

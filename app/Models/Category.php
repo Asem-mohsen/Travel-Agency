@@ -25,7 +25,7 @@ class Category extends Model
 
     public function trips(): BelongsToMany
     {
-        return $this->belongsToMany(Trip::class)->withPivot('is_primary');
+        return $this->belongsToMany(Trip::class);
     }
 
     public function activities(): HasMany

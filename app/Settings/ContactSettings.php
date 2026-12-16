@@ -16,10 +16,10 @@ class ContactSettings extends Settings
     /** Inbox that receives new booking, request and inquiry alerts. */
     public string $notifications_email;
 
-    /** @var array{en: string, ar: string} */
+    /** @var array<string, string> English and Arabic text keyed by locale */
     public array $address;
 
-    /** @var array{en: string, ar: string} */
+    /** @var array<string, string> English and Arabic text keyed by locale */
     public array $office_hours;
 
     public ?string $map_embed_url;

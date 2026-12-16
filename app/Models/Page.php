@@ -11,7 +11,7 @@ use Spatie\Translatable\HasTranslations;
 
 class Page extends Model implements HasMedia
 {
-    use HasTranslations, HasImages, SoftDeletes;
+    use HasImages, HasTranslations, SoftDeletes;
 
     protected $fillable = ['slug', 'title', 'intro', 'body', 'status', 'meta_title', 'meta_description'];
 

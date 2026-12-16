@@ -70,7 +70,7 @@ class CatalogSeeder extends Seeder
             ]);
 
             $trip->destinations()->sync(collect($data['destinations'])->mapWithKeys(fn ($slug, $order) => [$destinations[$slug] => ['sort_order' => $order]]));
-            $trip->categories()->sync(collect($data['categories'])->mapWithKeys(fn ($slug, $order) => [$tripCategories[$slug] => ['is_primary' => $order === 0]]));
+            $trip->categories()->sync(collect($data['categories'])->map(fn ($slug) => $tripCategories[$slug]));
 
             $trip->itineraryDays()->delete();
             foreach ($data['itinerary'] as $n => $day) {

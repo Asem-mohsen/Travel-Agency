@@ -12,6 +12,7 @@ use App\Models\Activity;
 use App\Models\Booking;
 use App\Models\ContactInquiry;
 use App\Models\Destination;
+use App\Models\GalleryItem;
 use App\Models\Review;
 use App\Models\TeamMember;
 use App\Models\Trip;
@@ -80,6 +81,23 @@ class DemoContentSeeder extends Seeder
         ];
         foreach ($team as $i => [$name, $en, $ar]) {
             TeamMember::updateOrCreate(['name' => $name], ['role' => ['en' => $en, 'ar' => $ar], 'sort_order' => $i, 'is_published' => true]);
+        }
+
+        // Homepage gallery. Without uploaded photos each item shows its destination's illustration.
+        $gallery = [
+            ['luxor', 'Sunrise balloons over the West Bank', 'مناطيد الشروق فوق البر الغربي'],
+            ['aswan', 'Felucca on the Nile, Aswan', 'فلوكة على النيل في أسوان'],
+            ['cairo-giza', 'Caravan at dusk, Giza plateau', 'قافلة عند الغروب في هضبة الجيزة'],
+            ['hurghada', 'Giftun Island reef', 'شعاب جزيرة الجفتون'],
+            ['white-desert', 'The White Desert at night', 'الصحراء البيضاء ليلًا'],
+            ['alexandria', 'The Corniche at golden hour', 'الكورنيش في الساعة الذهبية'],
+        ];
+        foreach ($gallery as $i => [$slug, $en, $ar]) {
+            GalleryItem::updateOrCreate(['sort_order' => $i], [
+                'caption' => ['en' => $en, 'ar' => $ar],
+                'destination_id' => Destination::where('slug', $slug)->value('id'),
+                'is_published' => true,
+            ]);
         }
 
         $agent = User::firstOrCreate(['email' => 'agent@pharos.test'], ['name' => 'Yasmin Adel', 'password' => str()->password(20), 'email_verified_at' => now()]);
