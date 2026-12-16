@@ -23,12 +23,15 @@
     @if ($overHero) :class="scrolled ? 'bg-ink/90 backdrop-blur' : 'bg-transparent'" @endif
 >
     <div class="wrap flex h-[76px] items-center justify-between gap-6">
-        <a href="{{ lroute('home') }}" class="flex flex-col leading-none {{ $overHero ? 'text-white' : 'text-ink' }}" aria-label="{{ $site->name() }} – {{ __('site.nav.home') }}">
+        <a href="{{ lroute('home') }}" class="flex items-center gap-2.5 leading-none {{ $overHero ? 'text-white' : 'text-ink' }}" aria-label="{{ $site->name() }} – {{ __('site.nav.home') }}">
             @if ($site->logoUrl())
                 <img src="{{ $site->logoUrl() }}" alt="{{ $site->name() }}" class="h-9 w-auto">
             @else
-                <span class="display text-[30px]">{{ $site->name() }}</span>
-                <span class="mt-1 hidden text-[10px] font-medium tracking-[0.32em] uppercase opacity-80 min-[400px]:block">{{ __('site.nav.tagline') }}</span>
+                <x-brand-mark size="40" />
+                <span class="flex flex-col">
+                    <span class="display text-[30px]">{{ $site->name() }}</span>
+                    <span class="mt-1 hidden text-[10px] font-medium tracking-[0.32em] uppercase opacity-80 min-[400px]:block">{{ __('site.nav.tagline') }}</span>
+                </span>
             @endif
         </a>
 
@@ -67,7 +70,10 @@
         <div id="mobile-menu" x-cloak x-show="open" x-transition.opacity x-trap.noscroll.inert="open"
              class="fixed inset-0 z-[60] flex flex-col bg-ink text-paper lg:hidden" role="dialog" aria-modal="true" aria-label="{{ __('site.nav.menu') }}">
             <div class="wrap flex h-[76px] items-center justify-between">
-                <span class="display text-[30px]">{{ $site->name() }}</span>
+                <span class="flex items-center gap-2.5">
+                    @unless ($site->logoUrl())<x-brand-mark size="36" />@endunless
+                    <span class="display text-[30px]">{{ $site->name() }}</span>
+                </span>
                 <button type="button" class="grid size-11 place-items-center rounded-full" @click="hide()" aria-label="{{ __('site.nav.close_menu') }}">
                     <x-glyph name="x" size="26" />
                 </button>

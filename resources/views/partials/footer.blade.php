@@ -2,7 +2,10 @@
     <div class="wrap">
         <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.4fr]">
             <div>
-                <a href="{{ lroute('home') }}" class="display text-[36px] text-paper no-underline">{{ $site->name() }}</a>
+                <a href="{{ lroute('home') }}" class="display inline-flex items-center gap-3 text-[36px] text-paper no-underline">
+                    @unless ($site->logoUrl())<x-brand-mark size="44" />@endunless
+                    {{ $site->name() }}
+                </a>
                 <p class="mt-4 max-w-xs text-[15px]">{{ $site->brand->tagline() }}</p>
                 @if ($links = $site->social->links())
                     <ul class="mt-6 flex gap-2" aria-label="{{ __('site.footer.social') }}">

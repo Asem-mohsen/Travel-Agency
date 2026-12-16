@@ -9,6 +9,8 @@
     @include('partials.seo', ['seo' => $seo ?? []])
     @if ($site->faviconUrl())
         <link rel="icon" href="{{ $site->faviconUrl() }}">
+    @else
+        <link rel="icon" type="image/svg+xml" href="{{ asset('brand-mark.svg') }}">
     @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @include('partials.schema-organization')
