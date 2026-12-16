@@ -12,13 +12,25 @@ if (! function_exists('lroute')) {
 
 if (! function_exists('money')) {
     /** "$1,290" in English and "1,290 $" in Arabic; whole numbers drop the cents. */
-    function money(float|string|null $amount, string $currency = 'USD'): string
+    /** "EGP 64,500" in English, "64,500 ج.م" in Arabic. */
+    function money(float|string|null $amount, string $currency = 'EGP'): string
     {
+        [$prefix, $suffix] = money_affixes($currency);
         $amount = (float) $amount;
-        $symbol = ['USD' => '$', 'EUR' => '€', 'EGP' => 'E£'][$currency] ?? $currency.' ';
-        $number = number_format($amount, floor($amount) == $amount ? 0 : 2);
 
-        return app()->getLocale() === 'ar' ? $number.' '.$symbol : $symbol.$number;
+        return $prefix.number_format($amount, floor($amount) == $amount ? 0 : 2).$suffix;
+    }
+}
+
+if (! function_exists('money_affixes')) {
+    /** Text before and after the number for a currency in the current language. */
+    function money_affixes(string $currency = 'EGP'): array
+    {
+        if (app()->getLocale() === 'ar') {
+            return ['', ' '.(['EGP' => 'ج.م', 'USD' => 'دولار', 'EUR' => 'يورو'][$currency] ?? $currency)];
+        }
+
+        return [['USD' => '$', 'EUR' => '€'][$currency] ?? $currency.' ', ''];
     }
 }
 

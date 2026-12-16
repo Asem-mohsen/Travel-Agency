@@ -25,7 +25,7 @@ describe('plan your trip', function () {
             'departure_date' => now()->addMonths(2)->addDays(9)->toDateString(),
             'adults' => 2,
             'children' => 0,
-            'budget_range' => '2500_5000',
+            'budget_range' => '125000_250000',
             'accommodation' => 'luxury',
             'name' => 'James Reid',
             'email' => 'james@example.com',

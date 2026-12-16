@@ -64,7 +64,7 @@ class ActivityResource extends Resource
                     Grid::make(3)->schema([
                         TextInput::make('price')->numeric()->minValue(0)->required()->prefix('$'),
                         TextInput::make('discount_price')->label('Sale price')->numeric()->minValue(0)->lt('price')->prefix('$'),
-                        Select::make('currency')->options(['USD' => 'USD', 'EUR' => 'EUR', 'EGP' => 'EGP'])->default('USD')->required(),
+                        Select::make('currency')->options(['EGP' => 'EGP', 'USD' => 'USD', 'EUR' => 'EUR'])->default('EGP')->required(),
                         TextInput::make('duration_minutes')->label('Duration (minutes)')->numeric()->minValue(15)->helperText('Used for sorting and filters.'),
                         TextInput::make('min_age')->label('Minimum age')->numeric()->minValue(0)->maxValue(99),
                     ]),

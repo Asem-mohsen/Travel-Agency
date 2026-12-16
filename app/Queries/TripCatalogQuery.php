@@ -17,7 +17,8 @@ class TripCatalogQuery
 
     public const DURATIONS = ['1' => [1, 1], '2-4' => [2, 4], '5-7' => [5, 7], '8+' => [8, 365]];
 
-    public const PRICES = ['under-200' => [0, 199.99], '200-600' => [200, 600], '600-1500' => [600.01, 1500], 'over-1500' => [1500.01, null]];
+    /** Price bands in EGP per person. */
+    public const PRICES = ['under-10000' => [0, 9999.99], '10000-30000' => [10000, 30000], '30000-75000' => [30000.01, 75000], 'over-75000' => [75000.01, null]];
 
     public const SORTS = ['popular', 'price-asc', 'price-desc', 'duration', 'newest'];
 

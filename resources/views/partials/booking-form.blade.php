@@ -93,7 +93,7 @@
 
             <div class="flex items-center justify-between border-t border-line pt-4 text-sm" x-show="true" x-cloak>
                 <span class="text-muted">{{ __('site.booking.estimate') }}</span>
-                <strong class="text-lg font-medium" x-text="new Intl.NumberFormat('{{ app()->getLocale() === 'ar' ? 'ar-EG' : 'en-US' }}', { style: 'currency', currency: '{{ $bookable->currency }}', maximumFractionDigits: 0 }).format(total)"></strong>
+                <strong class="text-lg font-medium" x-text="@js(money_affixes($bookable->currency)[0]) + Math.round(total).toLocaleString('en-US') + @js(money_affixes($bookable->currency)[1])"></strong>
             </div>
 
             <label class="flex items-start gap-3 text-sm">

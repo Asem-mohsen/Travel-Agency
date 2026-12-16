@@ -12,13 +12,13 @@ return new class extends SettingsMigration
         $this->migrator->add('general.favicon_path', null);
         $this->migrator->add('general.primary_color', '#163A38');
         $this->migrator->add('general.accent_color', '#B8893B');
-        $this->migrator->add('general.default_currency', 'USD');
+        $this->migrator->add('general.default_currency', 'EGP');
         $this->migrator->add('general.licence_number', null);
 
         $this->migrator->add('contact.phone', '+20 2 2735 0000');
         $this->migrator->add('contact.whatsapp', '+20 100 000 0000');
-        $this->migrator->add('contact.email', 'hello@pharos.example');
-        $this->migrator->add('contact.notifications_email', 'bookings@pharos.example');
+        $this->migrator->add('contact.email', 'info@pharos.com');
+        $this->migrator->add('contact.notifications_email', 'info@pharos.com');
         $this->migrator->add('contact.address', ['en' => '12 Sherif Street, Downtown, Cairo, Egypt', 'ar' => '12 شارع شريف، وسط البلد، القاهرة، مصر']);
         $this->migrator->add('contact.office_hours', ['en' => 'Sun – Thu, 9:00 – 18:00 (Cairo time)', 'ar' => 'الأحد – الخميس، 9:00 – 18:00 (بتوقيت القاهرة)']);
         $this->migrator->add('contact.map_embed_url', null);

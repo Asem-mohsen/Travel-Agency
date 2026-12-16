@@ -7,10 +7,11 @@ use Filament\Support\Contracts\HasLabel;
 
 enum BudgetRange: string implements HasColor, HasLabel
 {
-    case Under1000 = 'under_1000';
-    case From1000To2500 = '1000_2500';
-    case From2500To5000 = '2500_5000';
-    case Over5000 = 'over_5000';
+    // Total trip budget in Egyptian pounds.
+    case Under50k = 'under_50000';
+    case From50kTo125k = '50000_125000';
+    case From125kTo250k = '125000_250000';
+    case Over250k = 'over_250000';
 
     public function getLabel(): string
     {
@@ -20,10 +21,8 @@ enum BudgetRange: string implements HasColor, HasLabel
     public function getColor(): string
     {
         return match ($this) {
-            self::Under1000 => 'gray',
-            self::From1000To2500 => 'gray',
-            self::From2500To5000 => 'gray',
-            self::Over5000 => 'gray',
+            self::Under50k, self::From50kTo125k => 'gray',
+            self::From125kTo250k, self::Over250k => 'info',
         };
     }
 }

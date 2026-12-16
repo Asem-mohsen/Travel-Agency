@@ -134,7 +134,7 @@ class DemoContentSeeder extends Seeder
                 'status' => $statuses[$i % count($statuses)],
                 'assigned_to' => $i % 2 ? $agent->id : null,
                 'estimated_total' => $trip->effectivePrice() * $adults,
-                'currency' => 'USD', 'locale' => $i % 5 === 0 ? 'ar' : 'en',
+                'currency' => 'EGP', 'locale' => $i % 5 === 0 ? 'ar' : 'en',
                 'created_at' => now()->subDays(($i * 9) % 160),
             ]);
         }
@@ -142,7 +142,7 @@ class DemoContentSeeder extends Seeder
         $tr = TripRequest::create([
             'reference' => $refs->tripRequest(),
             'arrival_date' => now()->addMonths(2), 'departure_date' => now()->addMonths(2)->addDays(10),
-            'adults' => 2, 'children' => 2, 'budget_range' => BudgetRange::From2500To5000,
+            'adults' => 2, 'children' => 2, 'budget_range' => BudgetRange::From125kTo250k,
             'experiences' => ['Nile cruise', 'Snorkelling', 'Ancient temples'],
             'name' => 'Rachel Green', 'email' => 'rachel.green@example.com', 'phone' => '+1 212 555 0198',
             'requirements' => 'Travelling with two children aged 6 and 9. We would like a slower pace and a pool at every hotel.',

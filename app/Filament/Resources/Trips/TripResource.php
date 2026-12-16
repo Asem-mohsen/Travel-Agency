@@ -112,7 +112,7 @@ class TripResource extends Resource
                         TextInput::make('price')->numeric()->minValue(0)->required()->prefix('$'),
                         TextInput::make('discount_price')->label('Sale price')->numeric()->minValue(0)->lt('price')->prefix('$')
                             ->helperText('Leave empty when there is no offer.'),
-                        Select::make('currency')->options(['USD' => 'USD', 'EUR' => 'EUR', 'EGP' => 'EGP'])->default('USD')->required(),
+                        Select::make('currency')->options(['EGP' => 'EGP', 'USD' => 'USD', 'EUR' => 'EUR'])->default('EGP')->required(),
                         Select::make('price_basis')->options(PriceBasis::class)->default(PriceBasis::PerPerson)->required(),
                         Select::make('booking_mode')->options(BookingMode::class)->default(BookingMode::OnRequest)->required()->live()
                             ->helperText('Fixed dates shows the departures below as choices on the trip page.'),

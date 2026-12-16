@@ -10,7 +10,7 @@ return [
     'BookingMode' => ['on_request' => 'On request', 'fixed_dates' => 'Fixed dates', 'closed' => 'Closed'],
     'DepartureStatus' => ['open' => 'Open', 'few_left' => 'Few left', 'full' => 'Full', 'cancelled' => 'Cancelled'],
     'PriceBasis' => ['per_person' => 'per person', 'per_group' => 'per group'],
-    'BudgetRange' => ['under_1000' => 'Under $1,000', '1000_2500' => '$1,000 – $2,500', '2500_5000' => '$2,500 – $5,000', 'over_5000' => 'Over $5,000'],
+    'BudgetRange' => ['under_50000' => 'Under EGP 50,000', '50000_125000' => 'EGP 50,000 – 125,000', '125000_250000' => 'EGP 125,000 – 250,000', 'over_250000' => 'Over EGP 250,000'],
     'Accommodation' => ['standard' => 'Standard', 'comfort' => 'Comfort', 'luxury' => 'Luxury', 'nile_cruise' => 'Nile cruise'],
     'InclusionType' => ['included' => 'Included', 'excluded' => 'Not included'],
     'BookingSource' => ['website' => 'Website', 'admin' => 'Admin', 'whatsapp' => 'WhatsApp'],

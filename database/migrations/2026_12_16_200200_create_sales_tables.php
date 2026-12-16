@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('status', 20)->default('new');
             $table->foreignId('assigned_to')->nullable()->constrained('users')->nullOnDelete();
             $table->decimal('estimated_total', 10, 2)->nullable();
-            $table->string('currency', 3)->default('USD');
+            $table->string('currency', 3)->default('EGP');
             $table->string('locale', 5)->default('en');
             $table->string('source', 20)->default('website');
             $table->string('ip_address', 45)->nullable();

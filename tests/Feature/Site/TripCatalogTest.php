@@ -17,7 +17,7 @@ it('filters trips by destination', function () {
 });
 
 it('filters trips by category, duration and price together', function () {
-    $response = $this->get('/trips?category[]=nile-cruises&duration=5-7&price=600-1500')->assertOk();
+    $response = $this->get('/trips?category[]=nile-cruises&duration=5-7&price=30000-75000')->assertOk();
 
     $response->assertSee('Nile Cruise: Luxor to Aswan');
     $response->assertDontSee('Pyramids, Sphinx &amp; Saqqara Private Day', false);

@@ -88,7 +88,7 @@ return [
             'clear' => 'Clear filters',
         ],
         'durations' => ['1' => '1 day', '2-4' => '2–4 days', '5-7' => '5–7 days', '8+' => '8+ days'],
-        'prices' => ['under-200' => 'Under $200', '200-600' => '$200–600', '600-1500' => '$600–1,500', 'over-1500' => 'Over $1,500'],
+        'prices' => ['under-10000' => 'Under EGP 10,000', '10000-30000' => 'EGP 10,000–30,000', '30000-75000' => 'EGP 30,000–75,000', 'over-75000' => 'Over EGP 75,000'],
         'sort' => [
             'label' => 'Sort',
             'popular' => 'Most popular',

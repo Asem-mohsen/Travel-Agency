@@ -1,6 +1,6 @@
 <?php
 
-// Sample catalog in English and Arabic. Prices in USD per person.
+// Sample catalog in English and Arabic. Prices in EGP per person.
 // d = itinerary days: [title en, title ar, location en, location ar, description en, description ar, meals]
 $d = fn ($te, $ta, $le, $la, $de, $da, $meals = ['breakfast']) => compact('te', 'ta', 'le', 'la', 'de', 'da', 'meals');
 
@@ -27,7 +27,7 @@ return [
         'summary' => ['en' => 'Pyramids, the Grand Egyptian Museum, Karnak and Abu Simbel with a private Egyptologist.', 'ar' => 'الأهرامات والمتحف المصري الكبير والكرنك وأبو سمبل مع مرشد خاص متخصص في علم المصريات.'],
         'overview' => ['en' => 'Eight days that cover the essentials of ancient Egypt at an unhurried pace. You fly between Cairo, Luxor and Aswan instead of spending days on the road, stay in hand-picked hotels and spend every day with the same expert guide.', 'ar' => 'ثمانية أيام تغطي أهم معالم مصر القديمة بإيقاع هادئ. تتنقل جوًا بين القاهرة والأقصر وأسوان بدلًا من قضاء أيام على الطريق، وتقيم في فنادق مختارة بعناية، وترافقك المرشدة نفسها طوال الرحلة.'],
         'highlights' => ['en' => "Sunrise at the Giza pyramids before the crowds\nTutankhamun's treasures at the Grand Egyptian Museum\nKarnak Temple and the Valley of the Kings\nFelucca sail around Elephantine Island\nAbu Simbel at first light", 'ar' => "شروق الشمس عند أهرامات الجيزة قبل الزحام\nكنوز توت عنخ آمون في المتحف المصري الكبير\nمعبد الكرنك ووادي الملوك\nجولة بالفلوكة حول جزيرة إلفنتين\nأبو سمبل مع أول ضوء"],
-        'days' => 8, 'price' => 1290, 'discount' => null, 'group' => 12, 'rating' => 4.9, 'reviews' => 212,
+        'days' => 8, 'price' => 64500, 'discount' => null, 'group' => 12, 'rating' => 4.9, 'reviews' => 212,
         'destinations' => ['cairo-giza', 'luxor', 'aswan'], 'categories' => ['cultural', 'historical', 'private-tours'],
         'meeting' => ['en' => 'Cairo International Airport, arrivals hall, Terminal 3', 'ar' => 'مطار القاهرة الدولي، صالة الوصول، مبنى الركاب 3'], 'lat' => 30.1120, 'lng' => 31.4000,
         'itinerary' => [
@@ -41,7 +41,7 @@ return [
             $d('Fly home from Aswan', 'العودة من أسوان', 'Aswan', 'أسوان', 'Transfer to Aswan airport for your connecting flight home via Cairo.', 'التوجه إلى مطار أسوان لرحلة العودة عبر القاهرة.'),
         ],
         'included' => array_merge($commonIncluded, [['7 nights in 4–5 star hotels', '7 ليالٍ في فنادق 4 و5 نجوم'], ['Domestic flights Cairo–Luxor and Aswan–Cairo', 'الطيران الداخلي القاهرة–الأقصر وأسوان–القاهرة'], ['Felucca sail in Aswan', 'جولة بالفلوكة في أسوان']]),
-        'excluded' => array_merge($commonExcluded, [['Hot air balloon flight (optional, $85)', 'رحلة المنطاد (اختيارية، 85 دولارًا)']]),
+        'excluded' => array_merge($commonExcluded, [['Hot air balloon flight (optional, EGP 4,250)', 'رحلة المنطاد (اختيارية، 4,250 ج.م)']]),
     ],
     [
         'slug' => 'nile-cruise-luxor-to-aswan', 'featured' => true, 'popularity' => 95,
@@ -49,7 +49,7 @@ return [
         'summary' => ['en' => 'Four nights on a boutique dahabiya with stops at Edfu and Kom Ombo.', 'ar' => 'أربع ليالٍ على متن ذهبية فاخرة مع توقف في إدفو وكوم أمبو.'],
         'overview' => ['en' => 'Sail the Nile the way travellers did a century ago, on a twin-masted dahabiya with just ten cabins. Mornings at temples, afternoons on deck, dinner moored by quiet islands.', 'ar' => 'أبحر في النيل كما فعل المسافرون قبل قرن، على متن ذهبية بشراعين وعشر كبائن فقط. صباحًا في المعابد، وبعد الظهر على السطح، والعشاء عند جزر هادئة.'],
         'highlights' => ['en' => "Ten-cabin dahabiya, all meals on board\nTemples of Edfu and Kom Ombo\nSwim stop at a sandbank island\nNubian village visit near Aswan", 'ar' => "ذهبية بعشر كبائن مع جميع الوجبات على متنها\nمعبدا إدفو وكوم أمبو\nتوقف للسباحة عند جزيرة رملية\nزيارة قرية نوبية قرب أسوان"],
-        'days' => 5, 'price' => 780, 'discount' => null, 'group' => 20, 'rating' => 4.8, 'reviews' => 168,
+        'days' => 5, 'price' => 39000, 'discount' => null, 'group' => 20, 'rating' => 4.8, 'reviews' => 168,
         'destinations' => ['luxor', 'aswan'], 'categories' => ['nile-cruises', 'cultural'],
         'meeting' => ['en' => 'Dahabiya mooring, Luxor East Bank (pickup from your Luxor hotel)', 'ar' => 'مرسى الذهبية، البر الشرقي بالأقصر (الاستقبال من فندقك بالأقصر)'], 'lat' => 25.6872, 'lng' => 32.6396,
         'itinerary' => [
@@ -68,7 +68,7 @@ return [
         'summary' => ['en' => 'An early start, a private car and lunch in Saqqara village.', 'ar' => 'بداية مبكرة وسيارة خاصة وغداء في قرية سقارة.'],
         'overview' => ['en' => 'Reach Giza as the gates open, before the tour buses. Your guide times the day so you see the pyramids, the Sphinx and the Step Pyramid of Djoser in the best light.', 'ar' => 'تصل إلى الجيزة مع فتح البوابات قبل الحافلات السياحية. يرتب مرشدك اليوم لترى الأهرامات وأبو الهول وهرم زوسر المدرج في أجمل ضوء.'],
         'highlights' => ['en' => "Giza plateau at opening time\nPanoramic point for all nine pyramids\nStep Pyramid of Djoser\nHome-style lunch in Saqqara", 'ar' => "هضبة الجيزة وقت الافتتاح\nنقطة البانوراما لرؤية الأهرامات التسعة\nهرم زوسر المدرج\nغداء منزلي في سقارة"],
-        'days' => 1, 'price' => 95, 'discount' => null, 'group' => 8, 'rating' => 4.9, 'reviews' => 341,
+        'days' => 1, 'price' => 4750, 'discount' => null, 'group' => 8, 'rating' => 4.9, 'reviews' => 341,
         'destinations' => ['cairo-giza'], 'categories' => ['private-tours', 'historical'],
         'meeting' => ['en' => 'Pickup from your hotel in Cairo or Giza', 'ar' => 'الاستقبال من فندقك في القاهرة أو الجيزة'], 'lat' => 29.9792, 'lng' => 31.1342,
         'itinerary' => [
@@ -83,7 +83,7 @@ return [
         'summary' => ['en' => '4x4 through the Black and White deserts with a night under the stars.', 'ar' => 'رحلة بسيارات الدفع الرباعي عبر الصحراء السوداء والبيضاء مع ليلة تحت النجوم.'],
         'overview' => ['en' => 'Leave Cairo behind for the Western Desert. Hot springs in Bahariya, the volcanic hills of the Black Desert and a Bedouin camp among the chalk towers of the White Desert.', 'ar' => 'اترك القاهرة خلفك وانطلق إلى الصحراء الغربية. عيون ساخنة في البحرية، وتلال بركانية في الصحراء السوداء، ومخيم بدوي بين أبراج الطباشير في الصحراء البيضاء.'],
         'highlights' => ['en' => "Crystal Mountain and Agabat valley\nCamp among the Mushroom and Chicken formations\nBedouin dinner around the fire\nHot spring swim in Bahariya", 'ar' => "جبل الكريستال ووادي العقبات\nالتخييم بين تكوينات المشروم والدجاجة\nعشاء بدوي حول النار\nالسباحة في عين ساخنة بالبحرية"],
-        'days' => 3, 'price' => 340, 'discount' => null, 'group' => 10, 'rating' => 4.9, 'reviews' => 96,
+        'days' => 3, 'price' => 17000, 'discount' => null, 'group' => 10, 'rating' => 4.9, 'reviews' => 96,
         'destinations' => ['white-desert'], 'categories' => ['desert-safari', 'adventure'],
         'meeting' => ['en' => 'Pickup from your Cairo hotel at 6:30', 'ar' => 'الاستقبال من فندقك بالقاهرة في 6:30 صباحًا'], 'lat' => 27.3, 'lng' => 28.1,
         'itinerary' => [
@@ -100,7 +100,7 @@ return [
         'summary' => ['en' => 'Beachfront resort, Giftun Island boat day and two guided snorkel trips.', 'ar' => 'منتجع على الشاطئ ويوم بالقارب إلى جزيرة الجفتون ورحلتا غطس سطحي مع مرشد.'],
         'overview' => ['en' => 'Six days of sun and reef. Stay at a quiet beachfront resort, spend a full day at Giftun National Park and choose between a desert safari and a second snorkel trip.', 'ar' => 'ستة أيام من الشمس والشعاب. أقم في منتجع هادئ على الشاطئ، واقضِ يومًا كاملًا في محمية الجفتون، واختر بين سفاري الصحراء أو رحلة غطس ثانية.'],
         'highlights' => ['en' => "Beachfront resort, half board\nGiftun Island and Mahmya beach\nGuided snorkelling on two reefs\nOptional desert safari", 'ar' => "منتجع على الشاطئ بنصف إقامة\nجزيرة الجفتون وشاطئ محمية\nغطس سطحي مع مرشد على شعبتين\nسفاري صحراوية اختيارية"],
-        'days' => 6, 'price' => 620, 'discount' => 560, 'group' => 16, 'rating' => 4.7, 'reviews' => 121,
+        'days' => 6, 'price' => 31000, 'discount' => 28000, 'group' => 16, 'rating' => 4.7, 'reviews' => 121,
         'destinations' => ['hurghada'], 'categories' => ['beach-holidays', 'family-trips'],
         'meeting' => ['en' => 'Hurghada International Airport, arrivals hall', 'ar' => 'مطار الغردقة الدولي، صالة الوصول'], 'lat' => 27.1783, 'lng' => 33.7994,
         'itinerary' => [
@@ -120,7 +120,7 @@ return [
         'summary' => ['en' => 'Float in salt lakes and sandboard the dunes of the Great Sand Sea.', 'ar' => 'اطفُ في بحيرات الملح وتزلّج على كثبان بحر الرمال الأعظم.'],
         'overview' => ['en' => 'A long journey rewarded by one of Egypt\'s most beautiful places. Stay in a mud-brick eco-lodge, float in turquoise salt pools and watch the sun set over Fatnas Island.', 'ar' => 'رحلة طويلة تكافئك بأحد أجمل أماكن مصر. أقم في نُزل بيئي من الطوب اللبن، واطفُ في برك ملحية فيروزية، وشاهد الغروب فوق جزيرة فطناس.'],
         'highlights' => ['en' => "Shali fortress and the Oracle of Amun\nFloating in the salt lakes\nSandboarding in the Great Sand Sea\nSunset at Fatnas Island", 'ar' => "قلعة شالي ومعبد الوحي لآمون\nالطفو في بحيرات الملح\nالتزلج على الرمال في بحر الرمال الأعظم\nالغروب في جزيرة فطناس"],
-        'days' => 4, 'price' => 460, 'discount' => null, 'group' => 10, 'rating' => 4.8, 'reviews' => 57,
+        'days' => 4, 'price' => 23000, 'discount' => null, 'group' => 10, 'rating' => 4.8, 'reviews' => 57,
         'destinations' => ['siwa-oasis'], 'categories' => ['adventure', 'desert-safari'],
         'meeting' => ['en' => 'Pickup from your Cairo hotel', 'ar' => 'الاستقبال من فندقك بالقاهرة'], 'lat' => 29.2032, 'lng' => 25.5195,
         'itinerary' => [
@@ -138,7 +138,7 @@ return [
         'summary' => ['en' => 'Royal tombs, Hatshepsut\'s temple and the Colossi of Memnon.', 'ar' => 'المقابر الملكية ومعبد حتشبسوت وتمثالا ممنون.'],
         'overview' => ['en' => 'Two full days in ancient Thebes with an Egyptologist who knows which tombs are quietest each morning.', 'ar' => 'يومان كاملان في طيبة القديمة مع مرشد يعرف أي المقابر أهدأ كل صباح.'],
         'highlights' => ['en' => "Three tombs in the Valley of the Kings\nTemple of Hatshepsut at Deir el-Bahari\nKarnak and Luxor temples\nMedinet Habu", 'ar' => "ثلاث مقابر في وادي الملوك\nمعبد حتشبسوت بالدير البحري\nمعبدا الكرنك والأقصر\nمدينة هابو"],
-        'days' => 2, 'price' => 210, 'discount' => null, 'group' => 12, 'rating' => 4.9, 'reviews' => 143,
+        'days' => 2, 'price' => 10500, 'discount' => null, 'group' => 12, 'rating' => 4.9, 'reviews' => 143,
         'destinations' => ['luxor'], 'categories' => ['historical', 'cultural'],
         'meeting' => ['en' => 'Pickup from your Luxor hotel', 'ar' => 'الاستقبال من فندقك بالأقصر'], 'lat' => 25.7402, 'lng' => 32.6014,
         'itinerary' => [
@@ -154,7 +154,7 @@ return [
         'summary' => ['en' => 'Qaitbay Citadel, the catacombs and seafood on the Corniche.', 'ar' => 'قلعة قايتباي والمقابر الرومانية والمأكولات البحرية على الكورنيش.'],
         'overview' => ['en' => 'A full day on the Mediterranean: Roman catacombs, Pompey\'s Pillar, the Bibliotheca Alexandrina and a fish lunch by the harbour.', 'ar' => 'يوم كامل على البحر المتوسط: مقابر كوم الشقافة وعمود السواري ومكتبة الإسكندرية وغداء سمك عند الميناء.'],
         'highlights' => ['en' => "Catacombs of Kom el-Shoqafa\nCitadel of Qaitbay\nBibliotheca Alexandrina\nSeafood lunch on the Corniche", 'ar' => "مقابر كوم الشقافة\nقلعة قايتباي\nمكتبة الإسكندرية\nغداء مأكولات بحرية على الكورنيش"],
-        'days' => 1, 'price' => 85, 'discount' => null, 'group' => 8, 'rating' => 4.6, 'reviews' => 88,
+        'days' => 1, 'price' => 4250, 'discount' => null, 'group' => 8, 'rating' => 4.6, 'reviews' => 88,
         'destinations' => ['alexandria'], 'categories' => ['historical', 'private-tours'],
         'meeting' => ['en' => 'Pickup from your Cairo hotel at 7:00', 'ar' => 'الاستقبال من فندقك بالقاهرة في 7:00 صباحًا'], 'lat' => 31.2001, 'lng' => 29.9187,
         'itinerary' => [
@@ -169,7 +169,7 @@ return [
         'summary' => ['en' => 'Temples paced for children, a felucca picnic and five days by the sea.', 'ar' => 'معابد بإيقاع يناسب الأطفال ونزهة بالفلوكة وخمسة أيام على البحر.'],
         'overview' => ['en' => 'Designed with parents: shorter temple visits with a guide who tells stories, family rooms, a pool every day and five days of snorkelling and sand in Hurghada.', 'ar' => 'صُممت بالتعاون مع الآباء: زيارات أقصر للمعابد مع مرشد يحكي القصص، وغرف عائلية، ومسبح كل يوم، وخمسة أيام من الغطس والرمال في الغردقة.'],
         'highlights' => ['en' => "Hieroglyph workshop for kids in Luxor\nFelucca picnic on the Nile\nFamily rooms with pool\nKid-friendly snorkel trip", 'ar' => "ورشة كتابة هيروغليفية للأطفال في الأقصر\nنزهة بالفلوكة على النيل\nغرف عائلية مع مسبح\nرحلة غطس مناسبة للأطفال"],
-        'days' => 9, 'price' => 1540, 'discount' => null, 'group' => 16, 'rating' => 4.9, 'reviews' => 64,
+        'days' => 9, 'price' => 77000, 'discount' => null, 'group' => 16, 'rating' => 4.9, 'reviews' => 64,
         'destinations' => ['luxor', 'hurghada'], 'categories' => ['family-trips', 'beach-holidays'],
         'meeting' => ['en' => 'Luxor International Airport, arrivals hall', 'ar' => 'مطار الأقصر الدولي، صالة الوصول'], 'lat' => 25.6710, 'lng' => 32.7066,
         'itinerary' => [
@@ -192,7 +192,7 @@ return [
         'summary' => ['en' => 'Reef days in Ras Mohammed and a night climb of Mount Sinai.', 'ar' => 'أيام على شعاب رأس محمد وصعود ليلي لجبل موسى.'],
         'overview' => ['en' => 'Combine the Red Sea\'s most famous marine park with the mountains of South Sinai and sunrise at the summit of Mount Sinai.', 'ar' => 'اجمع بين أشهر محمية بحرية في البحر الأحمر وجبال جنوب سيناء والشروق من قمة جبل موسى.'],
         'highlights' => ['en' => "Ras Mohammed boat day\nSunrise from Mount Sinai\nSaint Catherine's Monastery\nBedouin dinner in the mountains", 'ar' => "يوم بالقارب في رأس محمد\nالشروق من جبل موسى\nدير سانت كاترين\nعشاء بدوي في الجبال"],
-        'days' => 5, 'price' => 540, 'discount' => null, 'group' => 16, 'rating' => 4.7, 'reviews' => 73,
+        'days' => 5, 'price' => 27000, 'discount' => null, 'group' => 16, 'rating' => 4.7, 'reviews' => 73,
         'destinations' => ['sharm-el-sheikh'], 'categories' => ['beach-holidays', 'adventure'],
         'meeting' => ['en' => 'Sharm El Sheikh International Airport', 'ar' => 'مطار شرم الشيخ الدولي'], 'lat' => 27.9158, 'lng' => 34.3299,
         'itinerary' => [
@@ -211,7 +211,7 @@ return [
         'summary' => ['en' => 'Arrive as the sun lights Ramesses II\'s great temple facade.', 'ar' => 'الوصول مع إضاءة الشمس لواجهة معبد رمسيس الثاني العظيم.'],
         'overview' => ['en' => 'Leave Aswan before dawn and cross the desert to reach Abu Simbel as the temples open. Back in Aswan by early afternoon.', 'ar' => 'غادر أسوان قبل الفجر واعبر الصحراء لتصل إلى أبو سمبل مع افتتاح المعابد. العودة إلى أسوان في وقت مبكر بعد الظهر.'],
         'highlights' => ['en' => "Great Temple of Ramesses II\nTemple of Nefertari\nDesert sunrise\nBreakfast box on the way", 'ar' => "معبد رمسيس الثاني الكبير\nمعبد نفرتاري\nشروق الصحراء\nصندوق إفطار في الطريق"],
-        'days' => 1, 'price' => 145, 'discount' => null, 'group' => 12, 'rating' => 4.8, 'reviews' => 119,
+        'days' => 1, 'price' => 7250, 'discount' => null, 'group' => 12, 'rating' => 4.8, 'reviews' => 119,
         'destinations' => ['aswan'], 'categories' => ['historical'],
         'meeting' => ['en' => 'Pickup from your Aswan hotel at 4:00', 'ar' => 'الاستقبال من فندقك بأسوان في الرابعة فجرًا'], 'lat' => 22.3372, 'lng' => 31.6258,
         'itinerary' => [
@@ -226,7 +226,7 @@ return [
         'summary' => ['en' => 'Al-Muizz Street, the Hanging Church and Khan el-Khalili.', 'ar' => 'شارع المعز والكنيسة المعلقة وخان الخليلي.'],
         'overview' => ['en' => 'A walking day through a thousand years of Cairo: churches and the Ben Ezra Synagogue in Old Cairo, then the mosques and madrasas of Al-Muizz Street.', 'ar' => 'يوم سير عبر ألف عام من تاريخ القاهرة: الكنائس ومعبد بن عزرا في مصر القديمة، ثم مساجد ومدارس شارع المعز.'],
         'highlights' => ['en' => "The Hanging Church\nBen Ezra Synagogue\nAl-Muizz Street and Bab Zuweila\nMint tea at El Fishawy", 'ar' => "الكنيسة المعلقة\nمعبد بن عزرا\nشارع المعز وباب زويلة\nشاي بالنعناع في مقهى الفيشاوي"],
-        'days' => 1, 'price' => 65, 'discount' => null, 'group' => 10, 'rating' => 4.8, 'reviews' => 92,
+        'days' => 1, 'price' => 3250, 'discount' => null, 'group' => 10, 'rating' => 4.8, 'reviews' => 92,
         'destinations' => ['cairo-giza'], 'categories' => ['cultural'],
         'meeting' => ['en' => 'Mar Girgis metro station, Old Cairo', 'ar' => 'محطة مترو مار جرجس، مصر القديمة'], 'lat' => 30.0057, 'lng' => 31.2300,
         'itinerary' => [

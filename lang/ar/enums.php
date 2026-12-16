@@ -10,7 +10,7 @@ return [
     'BookingMode' => ['on_request' => 'حسب الطلب', 'fixed_dates' => 'مواعيد محددة', 'closed' => 'مغلق'],
     'DepartureStatus' => ['open' => 'متاح', 'few_left' => 'أماكن قليلة', 'full' => 'مكتمل', 'cancelled' => 'ملغى'],
     'PriceBasis' => ['per_person' => 'للشخص', 'per_group' => 'للمجموعة'],
-    'BudgetRange' => ['under_1000' => 'أقل من 1,000$', '1000_2500' => '1,000$ – 2,500$', '2500_5000' => '2,500$ – 5,000$', 'over_5000' => 'أكثر من 5,000$'],
+    'BudgetRange' => ['under_50000' => 'أقل من 50,000 ج.م', '50000_125000' => '50,000 – 125,000 ج.م', '125000_250000' => '125,000 – 250,000 ج.م', 'over_250000' => 'أكثر من 250,000 ج.م'],
     'Accommodation' => ['standard' => 'عادي', 'comfort' => 'مريح', 'luxury' => 'فاخر', 'nile_cruise' => 'رحلة نيلية'],
     'InclusionType' => ['included' => 'يشمل', 'excluded' => 'لا يشمل'],
     'BookingSource' => ['website' => 'الموقع', 'admin' => 'الإدارة', 'whatsapp' => 'واتساب'],

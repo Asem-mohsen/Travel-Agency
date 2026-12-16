@@ -50,7 +50,7 @@ it('describes trips with structured data', function () {
 
     expect($types)->toContain('TouristTrip', 'BreadcrumbList', 'TravelAgency');
     $tripSchema = collect($m[1])->map(fn ($j) => json_decode($j, true))->firstWhere('@type', 'TouristTrip');
-    expect($tripSchema['offers']['price'])->toBe('1290.00')
+    expect($tripSchema['offers']['price'])->toBe('64500.00')
         ->and($tripSchema)->not->toHaveKey('aggregateRating'); // no approved reviews yet, so no rating claimed
 });
 

@@ -40,7 +40,7 @@ class ManageGeneralSettings extends BaseSettingsPage
             Section::make('Colours')->columns(3)->schema([
                 ColorPicker::make('primary_color')->label('Primary (dark)')->required()->regex('/^#[0-9A-Fa-f]{6}$/'),
                 ColorPicker::make('accent_color')->label('Accent (gold)')->required()->regex('/^#[0-9A-Fa-f]{6}$/'),
-                Select::make('default_currency')->options(['USD' => 'USD', 'EUR' => 'EUR', 'EGP' => 'EGP'])->required(),
+                Select::make('default_currency')->options(['EGP' => 'EGP', 'USD' => 'USD', 'EUR' => 'EUR'])->required(),
             ]),
         ]);
     }

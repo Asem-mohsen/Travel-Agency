@@ -8,7 +8,7 @@
             <div class="mb-8 space-y-5 border-b border-line pb-6">
                 <fieldset>
                     <legend class="sr-only">{{ __('site.trips.filters.category') }}</legend>
-                    <div class="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0">
+                    <div class="relative -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0">
                         <label><input type="radio" name="category" value="" class="sr-only" @checked($filters['category'] === '')><span class="pill">{{ __('site.common.all') }}</span></label>
                         @foreach ($categories as $c)
                             <label><input type="radio" name="category" value="{{ $c->slug }}" class="sr-only" @checked($filters['category'] === $c->slug)><span class="pill">{{ $c->name }}</span></label>

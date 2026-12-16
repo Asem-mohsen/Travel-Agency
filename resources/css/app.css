@@ -29,7 +29,7 @@
     --color-line-strong: #dccfb8;
     --color-muted: #6e6352;
     --color-gold: var(--brand-accent, #b8893b);
-    --color-gold-text: #8a6420;
+    --color-gold-text: #7d5a1c;
     --color-nile: var(--brand-primary, #163a38);
     --color-nile-light: #1f6f6b;
     --color-danger: #b3261e;
@@ -37,6 +37,9 @@
 }
 
 @layer base {
+    /* Fieldsets default to min-width: min-content, which lets scrolling pill rows widen the page. */
+    fieldset { min-width: 0; }
+
     html {
         scroll-behavior: smooth;
         -webkit-text-size-adjust: 100%;
@@ -214,7 +217,7 @@
     }
 
     .btn-whatsapp {
-        background: #1f8f4e;
+        background: #1a7843;
         color: #fff;
     }
 

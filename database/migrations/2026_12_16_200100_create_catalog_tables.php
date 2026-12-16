@@ -48,7 +48,7 @@ return new class extends Migration
             $table->unsignedSmallInteger('duration_nights')->default(0);
             $table->decimal('price', 10, 2);
             $table->decimal('discount_price', 10, 2)->nullable();
-            $table->string('currency', 3)->default('USD');
+            $table->string('currency', 3)->default('EGP');
             $table->string('price_basis', 20)->default('per_person');
             $table->unsignedSmallInteger('max_group_size')->nullable();
             $table->boolean('private_available')->default(true);
@@ -121,7 +121,7 @@ return new class extends Migration
             $table->unsignedInteger('duration_minutes')->nullable();
             $table->decimal('price', 10, 2);
             $table->decimal('discount_price', 10, 2)->nullable();
-            $table->string('currency', 3)->default('USD');
+            $table->string('currency', 3)->default('EGP');
             $table->json('requirements')->nullable();
             $table->json('included')->nullable();
             $table->json('availability')->nullable();

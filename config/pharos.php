@@ -13,7 +13,7 @@ return [
     | Leave the password empty to have a strong one generated and printed once.
     */
     'admin' => [
-        'email' => env('ADMIN_EMAIL', 'admin@pharos.test'),
+        'email' => env('ADMIN_EMAIL', 'admin@pharos.com'),
         'password' => env('ADMIN_PASSWORD'),
     ],
 ];

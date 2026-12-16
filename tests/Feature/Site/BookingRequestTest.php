@@ -45,7 +45,7 @@ it('stores a booking request for a trip and confirms it to the visitor', functio
         ->locale->toBe('en')
         ->bookable->is($this->trip)->toBeTrue()
         ->reference->toMatch('/^PH-[A-Z2-9]{5}$/')
-        ->and((float) $booking->estimated_total)->toBe(1290.0 * 3);
+        ->and((float) $booking->estimated_total)->toBe(64500.0 * 3);
 
     $this->followRedirects($this->post('/trips/'.$this->trip->slug.'/book', bookingData()))
         ->assertSee(__('site.booking.done.title'));
