@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#17140F">
+    @include('partials.analytics-head')
     @include('partials.seo', ['seo' => $seo ?? []])
     @if ($site->faviconUrl())
         <link rel="icon" href="{{ $site->faviconUrl() }}">

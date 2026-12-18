@@ -16,4 +16,14 @@ return [
         'email' => env('ADMIN_EMAIL', 'admin@pharos.com'),
         'password' => env('ADMIN_PASSWORD'),
     ],
+
+    /*
+    | "Get a website like this" button shown beside the WhatsApp button, for
+    | visitors of the demo who want their own site. Turn it off for a client.
+    */
+    'demo_cta' => [
+        'enabled' => (bool) env('DEMO_CTA_ENABLED', true),
+        // Where website requests from the popup form are emailed.
+        'email' => env('DEMO_CTA_EMAIL', 'info@pyraven.com'),
+    ],
 ];
