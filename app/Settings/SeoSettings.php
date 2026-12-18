@@ -17,8 +17,11 @@ class SeoSettings extends Settings
 
     public bool $allow_indexing;
 
-    /** GA4 measurement id; the tag loads only after visitors accept analytics cookies. */
+    /** GA4 measurement id. Loads with Consent Mode v2: cookieless until the visitor accepts the banner. */
     public ?string $google_analytics_id;
+
+    /** Optional GTM container id. When set, GTM loads instead of gtag.js and receives the same dataLayer events. */
+    public ?string $google_tag_manager_id;
 
     public static function group(): string
     {

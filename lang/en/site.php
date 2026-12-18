@@ -383,8 +383,8 @@ return [
     ],
 
     'cookies' => [
-        'title' => 'Analytics cookies',
-        'text' => 'We would like to use analytics cookies to understand which pages help travellers. Nothing is set unless you agree.',
+        'title' => 'Cookies',
+        'text' => 'We would like to use cookies from Google to measure visits and the results of our ads, and to show you relevant ads. No cookies are set unless you agree.',
         'accept' => 'Accept',
         'decline' => 'Decline',
     ],

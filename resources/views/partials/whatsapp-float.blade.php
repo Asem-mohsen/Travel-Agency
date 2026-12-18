@@ -1,6 +1,6 @@
 @php($demoCta = config('pharos.demo_cta.enabled'))
 @php($wrErrors = $errors->getBag('websiteRequest'))
-<div x-data="{ open: {{ ($wrErrors->any() || session('website_request')) ? 'true' : 'false' }} }" @keydown.escape.window="open = false">
+<div data-track-location="float" x-data="{ open: {{ ($wrErrors->any() || session('website_request')) ? 'true' : 'false' }} }" @keydown.escape.window="open = false">
     <div class="fixed end-5 z-40 {{ View::hasSection('mobilebar') ? 'bottom-24 lg:bottom-5' : 'bottom-5' }} flex items-center gap-3 print:hidden">
         @if ($demoCta)
             <button type="button" @click="open = true"
