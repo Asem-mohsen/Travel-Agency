@@ -11,6 +11,7 @@ use App\Http\Controllers\Site\PlanTripController;
 use App\Http\Controllers\Site\ReviewController;
 use App\Http\Controllers\Site\SeoController;
 use App\Http\Controllers\Site\TripController;
+use App\Http\Controllers\Site\WebsiteRequestController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
@@ -46,6 +47,7 @@ $site = function () {
         Route::post('contact', [ContactController::class, 'store'])->name('contact.store');
         Route::post('reviews', [ReviewController::class, 'store'])->name('reviews.store');
         Route::post('newsletter', [NewsletterController::class, 'store'])->name('newsletter.store');
+        Route::post('website-request', [WebsiteRequestController::class, 'store'])->name('website-request.store');
     });
 };
 

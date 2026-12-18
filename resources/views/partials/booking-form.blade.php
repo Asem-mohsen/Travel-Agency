@@ -10,7 +10,7 @@
     $prices = $departures->mapWithKeys(fn ($d) => [$d->id => (float) ($d->price_override ?? $unit)]);
     $maxGroup = $bookable->max_group_size ?? 30;
 @endphp
-<div id="book" class="scroll-mt-28 rounded-[22px] border border-line bg-white p-6 shadow-[0_30px_60px_-36px_rgba(40,28,10,.35)] md:p-7">
+<div id="book" data-track-location="booking_form" class="scroll-mt-28 rounded-[22px] border border-line bg-white p-6 shadow-[0_30px_60px_-36px_rgba(40,28,10,.35)] md:p-7">
     @if ($done = session('booking'))
         <div role="status" class="text-center" x-data x-init="$el.scrollIntoView({ block: 'center' })">
             <span class="mx-auto mb-4 grid size-14 place-items-center rounded-full bg-success/10 text-success"><x-glyph name="check" size="28" /></span>

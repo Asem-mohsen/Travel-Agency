@@ -362,6 +362,20 @@ return [
         'terms' => 'Terms and conditions',
     ],
 
+    'demo_cta' => [
+        'label' => 'Get a website like this',
+        'short' => 'Get this website',
+        'title' => 'Want a website like this?',
+        'intro' => 'Tell us about your business and we will get back to you within one working day.',
+        'message' => 'About your business (optional)',
+        'submit' => 'Send request',
+        'close' => 'Close',
+        'done_title' => 'Thank you!',
+        'done_text' => 'We received your request and will contact you soon.',
+        'failed' => 'We could not send your request. Please try again or message us on WhatsApp.',
+        'whatsapp' => 'Hello, I need a website like this one.',
+    ],
+
     'whatsapp' => [
         'label' => 'Chat with us on WhatsApp',
         'chat' => 'Chat on WhatsApp',
@@ -369,8 +383,8 @@ return [
     ],
 
     'cookies' => [
-        'title' => 'Analytics cookies',
-        'text' => 'We would like to use analytics cookies to understand which pages help travellers. Nothing is set unless you agree.',
+        'title' => 'Cookies',
+        'text' => 'We would like to use cookies from Google to measure visits and the results of our ads, and to show you relevant ads. No cookies are set unless you agree.',
         'accept' => 'Accept',
         'decline' => 'Decline',
     ],
